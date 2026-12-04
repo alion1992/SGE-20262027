@@ -111,7 +111,7 @@ Podemos utilizar `separator` para separar secciones:
 
 Los widgets permiten modificar la representación visual de un campo sin cambiar su tipo en el modelo.
 
-Por ejemplo, un campo booleano puede mostrarse como una casilla o como un elemento visual alternativo, según el widget utilizado.
+Por ejemplo, un campoº booleano puede mostrarse como una casilla o como un elemento visual alternativo, según el widget utilizado.
 
 ```xml
 <field name="available" widget="boolean_toggle"/>
@@ -137,21 +137,6 @@ La expresión se evalúa en el contexto de la vista. Los campos utilizados en ex
 
 Estas propiedades de vista controlan la interfaz; no sustituyen las validaciones ni los permisos del servidor.
 
-## Actividades
-
-1. Crea una vista de formulario para los libros.
-2. Organiza los campos en dos grupos.
-3. Añade dos pestañas: «Datos generales» y «Descripción».
-4. Muestra el campo `available` mediante `boolean_toggle`.
-5. Comprueba que puedes crear y modificar libros.
-
-## Preguntas de comprensión
-
-1. ¿Qué diferencia hay entre una vista de lista y una de formulario?
-2. ¿Para qué sirven `sheet` y `group`?
-3. ¿Qué función tiene `notebook`?
-4. ¿Qué es un widget?
-5. ¿La propiedad `readonly` de una vista sustituye a la seguridad del modelo?
 
 ## Resumen
 
