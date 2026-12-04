@@ -33,15 +33,16 @@ nav:
       - Fundamentos: ud4/fundamentos.md
       - Orientacion a objetos: ud4/poo.md
       - Proyecto: ud4/proyecto/proyecto.md
-      #- 8. Campos, parámetros y variables: ud3/campos-variables.md
-      #- 9. Agrupaciones y totales: ud3/agrupaciones.md
-      #- 10. Parámetros y filtros: ud3/parametros-filtros.md
-      #- 11. Expresiones: ud3/expresiones.md
-      #- 12. Gráficos: ud3/graficos.md
-      #- 13. Subinformes: ud3/subinformes.md
-      #- 14. Exportación: ud3/exportacion.md
-      #- 15. Integración con aplicaciones: ud3/integracion.md
-      #- 16. Práctica final: ud3/practica-final.md
+      - Desarrollo de módulos en Odoo:
+        - Primera aplicación: ud4/odoo/01_primera_aplicacion.md
+        - Modelos y campos: ud4/odoo/02_modelos_campos.md
+        - Vistas de formulario: ud4/odoo/03_vistas_formulario.md
+        - Relaciones entre modelos: ud4/odoo/04_relaciones.md
+        - ORM y operaciones CRUD: ud4/odoo/05_orm.md
+        - Lógica de negocio: ud4/odoo/06_logica_negocio.md
+        - Vistas avanzadas y personalización: ud4/odoo/07_vistas_avanzadas.md
+        - Seguridad: ud4/odoo/08_seguridad.md
+
 
 markdown_extensions:
   - admonition
