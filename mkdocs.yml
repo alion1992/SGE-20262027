@@ -42,6 +42,7 @@ nav:
         - Lógica de negocio: ud4/odoo/06_logica_negocio.md
         - Vistas avanzadas y personalización: ud4/odoo/07_vistas_avanzadas.md
         - Seguridad: ud4/odoo/08_seguridad.md
+        - Ejercicios: ud4/odoo/ejercicios.md
 
 
 markdown_extensions:
