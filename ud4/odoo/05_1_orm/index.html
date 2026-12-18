@@ -9,6 +9,10 @@
       
       
       
+        <link rel="prev" href="../05_sobreescritura/">
+      
+      
+        <link rel="next" href="../06_logica_negocio/">
       
       
         
@@ -19,7 +23,7 @@
     
     
       
-        <title>5. ORM y operaciones CRUD en Odoo - Sistemas de Gestión Empresarial</title>
+        <title>ORM y operaciones CRUD - Sistemas de Gestión Empresarial</title>
       
     
     
@@ -96,7 +100,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              5. ORM y operaciones CRUD en Odoo
+              ORM y operaciones CRUD
             
           </span>
         </div>
@@ -782,8 +786,10 @@
       
   
   
+    
   
   
+  
     
     
     
@@ -794,11 +800,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
@@ -819,7 +825,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
@@ -946,6 +952,8 @@
                 
   
   
+    
+  
   
   
     
@@ -955,11 +963,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" checked>
         
           
           <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
@@ -980,7 +988,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1110,7 +1118,62 @@
   
   
     <li class="md-nav__item">
-      <a href="../05_orm.md" class="md-nav__link">
+      <a href="../05_sobreescritura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobreescritura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ORM y operaciones CRUD
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
@@ -1126,6 +1189,386 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-introduccion-al-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Introducción al ORM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-el-entorno-selfenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. El entorno self.env
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-crear-registros-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Crear registros: create()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3. Crear registros: create()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crear-un-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crear un cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crear-una-entrada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crear una entrada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-consultar-registros-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Consultar registros: search()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4. Consultar registros: search()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buscar-todos-los-clientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar todos los clientes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buscar-clientes-mayores-de-edad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar clientes mayores de edad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buscar-entradas-pagadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar entradas pagadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buscar-entradas-con-un-precio-superior-a-30-euros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar entradas con un precio superior a 30 euros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buscar-entradas-de-una-seccion-determinada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar entradas de una sección determinada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operadores-de-busqueda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operadores de búsqueda
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combinar-varias-condiciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combinar varias condiciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitar-y-ordenar-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitar y ordenar resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-acceder-a-registros-browse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Acceder a registros: browse()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-modificar-registros-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Modificar registros: write()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6. Modificar registros: write()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modificar-un-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificar un cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marcar-una-entrada-como-pagada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marcar una entrada como pagada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modificar-varios-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificar varios registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-eliminar-registros-unlink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7. Eliminar registros: unlink()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-trabajar-con-conjuntos-de-registros-recordsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8. Trabajar con conjuntos de registros: Recordsets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.8. Trabajar con conjuntos de registros: Recordsets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-metodo-filtered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El método filtered()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-metodo-mapped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El método mapped()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trabajar-con-relaciones-mediante-mapped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trabajar con relaciones mediante mapped()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-ejemplo-practico-metodos-dentro-de-los-modelos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9. Ejemplo práctico: métodos dentro de los modelos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.9. Ejemplo práctico: métodos dentro de los modelos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#obtener-las-entradas-pendientes-de-pago" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obtener las entradas pendientes de pago
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marcar-una-entrada-como-pagada_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marcar una entrada como pagada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calcular-el-precio-total-de-una-entrada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calcular el precio total de una entrada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obtener-todas-las-entradas-de-un-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obtener todas las entradas de un cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#512-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.12. Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
