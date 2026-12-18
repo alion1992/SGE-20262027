@@ -1,0 +1,2187 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>5. ORM y operaciones CRUD en Odoo - Sistemas de Gestión Empresarial</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-orm-y-operaciones-crud-en-odoo" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Sistemas de Gestión Empresarial" class="md-header__button md-logo" aria-label="Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistemas de Gestión Empresarial
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. ORM y operaciones CRUD en Odoo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Sistemas de Gestión Empresarial" class="md-nav__button md-logo" aria-label="Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Sistemas de Gestión Empresarial
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - ERP/CRM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD2 - ERP/CRM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud2/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud2/estructura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Estructura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud2/docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud2/odoo-conf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Odoo.conf
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud2/puesta-en-marcha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Puesta en marcha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud2/mantenimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Mantenimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud2/practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Práctica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud2/sales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Salesforce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - JasperReports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD3 - JasperReports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud3/introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción a JasperReports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud3/instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Instalación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud3/puesta-en-marcha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Puesta en marcha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud3/disenador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Diseñador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud3/bbdd-fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Base de datos y Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ud3/agrupacioness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Agrupaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD4 - Desarrollo módulos Odoo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD4 - Desarrollo módulos Odoo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../poo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientacion a objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto/proyecto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desarrollo de módulos en Odoo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Desarrollo de módulos en Odoo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_primera_aplicacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primera aplicación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_modelos_campos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelos y campos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_vistas_formulario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vistas de formulario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_relaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relaciones entre modelos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_orm.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ORM y operaciones CRUD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_logica_negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lógica de negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_vistas_avanzadas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vistas avanzadas y personalización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_seguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-introduccion-al-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Introducción al ORM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-el-entorno-selfenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. El entorno self.env
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-crear-registros-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Crear registros: create()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3. Crear registros: create()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crear-un-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crear un cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crear-una-entrada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crear una entrada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-consultar-registros-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Consultar registros: search()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4. Consultar registros: search()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buscar-todos-los-clientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar todos los clientes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buscar-clientes-mayores-de-edad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar clientes mayores de edad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buscar-entradas-pagadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar entradas pagadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buscar-entradas-con-un-precio-superior-a-30-euros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar entradas con un precio superior a 30 euros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buscar-entradas-de-una-seccion-determinada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buscar entradas de una sección determinada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operadores-de-busqueda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operadores de búsqueda
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combinar-varias-condiciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combinar varias condiciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitar-y-ordenar-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitar y ordenar resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-acceder-a-registros-browse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Acceder a registros: browse()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-modificar-registros-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Modificar registros: write()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6. Modificar registros: write()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modificar-un-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificar un cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marcar-una-entrada-como-pagada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marcar una entrada como pagada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modificar-varios-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificar varios registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-eliminar-registros-unlink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7. Eliminar registros: unlink()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-trabajar-con-conjuntos-de-registros-recordsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8. Trabajar con conjuntos de registros: Recordsets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.8. Trabajar con conjuntos de registros: Recordsets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-metodo-filtered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El método filtered()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-metodo-mapped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El método mapped()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trabajar-con-relaciones-mediante-mapped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trabajar con relaciones mediante mapped()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-ejemplo-practico-metodos-dentro-de-los-modelos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9. Ejemplo práctico: métodos dentro de los modelos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.9. Ejemplo práctico: métodos dentro de los modelos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#obtener-las-entradas-pendientes-de-pago" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obtener las entradas pendientes de pago
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marcar-una-entrada-como-pagada_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marcar una entrada como pagada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calcular-el-precio-total-de-una-entrada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calcular el precio total de una entrada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obtener-todas-las-entradas-de-un-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obtener todas las entradas de un cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#512-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.12. Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-orm-y-operaciones-crud-en-odoo">5. ORM y operaciones CRUD en Odoo</h1>
+<h2 id="51-introduccion-al-orm">5.1. Introducción al ORM</h2>
+<p>Odoo utiliza un ORM (<em>Object Relational Mapping</em>) para trabajar con la base de datos mediante objetos y modelos Python.</p>
+<p>Gracias al ORM no necesitamos escribir directamente consultas SQL para realizar las operaciones habituales sobre la información. Odoo se encarga de traducir nuestras operaciones a consultas sobre la base de datos.</p>
+<p>En nuestro módulo de gestión de entradas trabajamos con dos modelos:</p>
+<ul>
+<li><code>entradas.entradas</code>: almacena las entradas de los eventos.</li>
+<li><code>entradas.cliente</code>: almacena los clientes que compran las entradas.</li>
+</ul>
+<p>Las cuatro operaciones fundamentales que podemos realizar sobre los registros se conocen como CRUD:</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Significado</th>
+<th>Método ORM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td>Crear registros</td>
+<td><code>create()</code></td>
+</tr>
+<tr>
+<td>Read</td>
+<td>Consultar registros</td>
+<td><code>search()</code>, <code>browse()</code></td>
+</tr>
+<tr>
+<td>Update</td>
+<td>Modificar registros</td>
+<td><code>write()</code></td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Eliminar registros</td>
+<td><code>unlink()</code></td>
+</tr>
+</tbody>
+</table>
+<p>A lo largo de este apartado utilizaremos estos dos modelos para aprender a trabajar con el ORM de Odoo.</p>
+<h2 id="52-el-entorno-selfenv">5.2. El entorno <code>self.env</code></h2>
+<p>Desde cualquier método de un modelo podemos acceder al entorno de Odoo mediante <code>self.env</code>.</p>
+<p>Este entorno permite acceder a otros modelos y obtener información del sistema.</p>
+<p>Por ejemplo, para acceder al modelo de clientes:</p>
+<div class="highlight"><pre><span></span><code><span class="n">clientes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span>
+</code></pre></div>
+<p>Y para acceder al modelo de entradas:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span>
+</code></pre></div>
+<p>Estas instrucciones devuelven un conjunto de registros del modelo correspondiente, inicialmente sin filtrar.</p>
+<p>También podemos acceder a información del entorno:</p>
+<div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">user</span>       <span class="c1"># Usuario conectado</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">company</span>    <span class="c1"># Empresa actual</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">uid</span>        <span class="c1"># Identificador del usuario</span>
+</code></pre></div>
+<p><strong>Importante:</strong> <code>self.env['entradas.cliente']</code> no devuelve directamente un cliente, sino un recordset del modelo que nos permite realizar operaciones sobre sus registros.</p>
+<h2 id="53-crear-registros-create">5.3. Crear registros: <code>create()</code></h2>
+<p>El método <code>create()</code> permite insertar nuevos registros en la base de datos.</p>
+<p>Recibe un diccionario con los nombres de los campos y sus correspondientes valores.</p>
+<h3 id="crear-un-cliente">Crear un cliente</h3>
+<div class="highlight"><pre><span></span><code><span class="n">cliente</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">create</span><span class="p">({</span>
+    <span class="s1">'nombre'</span><span class="p">:</span> <span class="s1">'Carlos'</span><span class="p">,</span>
+    <span class="s1">'apellido'</span><span class="p">:</span> <span class="s1">'García'</span><span class="p">,</span>
+    <span class="s1">'estado'</span><span class="p">:</span> <span class="s1">'mayor'</span>
+<span class="p">})</span>
+</code></pre></div>
+<p>En este ejemplo:</p>
+<ul>
+<li>Indicamos el modelo sobre el que queremos trabajar.</li>
+<li>Utilizamos <code>create()</code> para crear el registro.</li>
+<li>Pasamos un diccionario con los valores de sus campos.</li>
+<li>Guardamos el registro devuelto en la variable <code>cliente</code>.</li>
+</ul>
+<p>Podemos acceder posteriormente a sus atributos:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">nombre</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">apellido</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">estado</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">nombre_completo</span><span class="p">)</span>
+</code></pre></div>
+<p>Observa que <code>nombre_completo</code> es un campo calculado mediante el método <code>compute_nombre_completo()</code> de nuestro modelo.</p>
+<h3 id="crear-una-entrada">Crear una entrada</h3>
+<p>También podemos crear registros en el modelo <code>entradas.entradas</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">entrada</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">create</span><span class="p">({</span>
+    <span class="s1">'descripcion'</span><span class="p">:</span> <span class="s1">'Concierto de verano'</span><span class="p">,</span>
+    <span class="s1">'precio'</span><span class="p">:</span> <span class="mf">35.50</span><span class="p">,</span>
+    <span class="s1">'butaca'</span><span class="p">:</span> <span class="s1">'A12'</span><span class="p">,</span>
+    <span class="s1">'fila'</span><span class="p">:</span> <span class="s1">'3'</span><span class="p">,</span>
+    <span class="s1">'seccion'</span><span class="p">:</span> <span class="s1">'VIP'</span><span class="p">,</span>
+    <span class="s1">'pagada'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s1">'id_cliente'</span><span class="p">:</span> <span class="n">cliente</span><span class="o">.</span><span class="n">id</span>
+<span class="p">})</span>
+</code></pre></div>
+<p>Fíjate en el campo <code>id_cliente</code>.</p>
+<p>Este campo es de tipo <code>Many2one</code>, por lo que debemos indicar el identificador del cliente al que pertenece la entrada.</p>
+<p>El método <code>create()</code> devuelve el registro creado.</p>
+<p>Podemos consultar su identificador:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">entrada</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Importante:</strong> aunque el campo <code>tasas</code> tenga <code>readonly=True</code> en su definición, esto afecta principalmente a su edición desde las vistas. No significa que sea imposible modificarlo mediante código Python.</p>
+<h2 id="54-consultar-registros-search">5.4. Consultar registros: <code>search()</code></h2>
+<p>El método <code>search()</code> permite localizar registros utilizando condiciones de búsqueda.</p>
+<p>Estas condiciones se expresan mediante una estructura denominada dominio.</p>
+<h3 id="buscar-todos-los-clientes">Buscar todos los clientes</h3>
+<div class="highlight"><pre><span></span><code><span class="n">clientes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([])</span>
+</code></pre></div>
+<p>Al pasar una lista vacía, obtenemos todos los clientes.</p>
+<p>Podemos recorrer los resultados:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">cliente</span> <span class="ow">in</span> <span class="n">clientes</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">nombre</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">apellido</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="buscar-clientes-mayores-de-edad">Buscar clientes mayores de edad</h3>
+<p>Nuestro modelo tiene un campo <code>estado</code> de tipo <code>Selection</code>.</p>
+<p>Podemos utilizarlo para buscar únicamente los clientes cuyo estado sea <code>mayor</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">clientes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">'estado'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="s1">'mayor'</span><span class="p">)</span>
+<span class="p">])</span>
+</code></pre></div>
+<h3 id="buscar-entradas-pagadas">Buscar entradas pagadas</h3>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">'pagada'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+<span class="p">])</span>
+</code></pre></div>
+<h3 id="buscar-entradas-con-un-precio-superior-a-30-euros">Buscar entradas con un precio superior a 30 euros</h3>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">'precio'</span><span class="p">,</span> <span class="s1">'&gt;'</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="p">])</span>
+</code></pre></div>
+<h3 id="buscar-entradas-de-una-seccion-determinada">Buscar entradas de una sección determinada</h3>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">'seccion'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="s1">'VIP'</span><span class="p">)</span>
+<span class="p">])</span>
+</code></pre></div>
+<h3 id="operadores-de-busqueda">Operadores de búsqueda</h3>
+<p>Los dominios están formados por tuplas con tres elementos:</p>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="s1">'campo'</span><span class="p">,</span> <span class="s1">'operador'</span><span class="p">,</span> <span class="n">valor</span><span class="p">)</span>
+</code></pre></div>
+<p>Los operadores más habituales son:</p>
+<table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Significado</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>Igual</td>
+<td><code>('pagada', '=', True)</code></td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>Distinto</td>
+<td><code>('estado', '!=', 'menor')</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Mayor que</td>
+<td><code>('precio', '&gt;', 30)</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>Mayor o igual</td>
+<td><code>('precio', '&gt;=', 30)</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Menor que</td>
+<td><code>('precio', '&lt;', 50)</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>Menor o igual</td>
+<td><code>('precio', '&lt;=', 50)</code></td>
+</tr>
+<tr>
+<td><code>like</code></td>
+<td>Contiene texto, distinguiendo mayúsculas</td>
+<td><code>('nombre', 'like', 'Car')</code></td>
+</tr>
+<tr>
+<td><code>ilike</code></td>
+<td>Contiene texto sin distinguir mayúsculas</td>
+<td><code>('nombre', 'ilike', 'car')</code></td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td>Pertenece a una lista</td>
+<td><code>('estado', 'in', ['mayor', 'jubilado'])</code></td>
+</tr>
+<tr>
+<td><code>not in</code></td>
+<td>No pertenece a una lista</td>
+<td><code>('estado', 'not in', ['menor'])</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="combinar-varias-condiciones">Combinar varias condiciones</h3>
+<p>Podemos incluir varias condiciones dentro de un mismo dominio.</p>
+<p>Por ejemplo, buscar las entradas que estén pagadas y tengan un precio superior a 30 euros:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">'pagada'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'precio'</span><span class="p">,</span> <span class="s1">'&gt;'</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="p">])</span>
+</code></pre></div>
+<p>Por defecto, las condiciones se combinan mediante AND. Es decir, deben cumplirse todas.</p>
+<p>También podemos utilizar operadores lógicos:</p>
+<ul>
+<li><code>&amp;</code>: AND.</li>
+<li><code>|</code>: OR.</li>
+<li><code>!</code>: NOT.</li>
+</ul>
+<p>Por ejemplo, buscar clientes menores o jubilados:</p>
+<div class="highlight"><pre><span></span><code><span class="n">clientes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+    <span class="s1">'|'</span><span class="p">,</span>
+    <span class="p">(</span><span class="s1">'estado'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="s1">'menor'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'estado'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="s1">'jubilado'</span><span class="p">)</span>
+<span class="p">])</span>
+</code></pre></div>
+<h3 id="limitar-y-ordenar-resultados">Limitar y ordenar resultados</h3>
+<p>El método <code>search()</code> permite utilizar parámetros adicionales.</p>
+<p>Por ejemplo, obtener las cinco entradas más caras:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+    <span class="p">[],</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">order</span><span class="o">=</span><span class="s1">'precio desc'</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Algunos parámetros habituales:</p>
+<ul>
+<li><code>limit</code>: limita el número de resultados.</li>
+<li><code>order</code>: establece el orden de los resultados.</li>
+<li><code>offset</code>: indica cuántos registros se deben omitir.</li>
+</ul>
+<p>También podemos utilizar <code>search_count()</code> para contar los registros que cumplen una condición:</p>
+<div class="highlight"><pre><span></span><code><span class="n">total</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search_count</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">'pagada'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+<span class="p">])</span>
+</code></pre></div>
+<h2 id="55-acceder-a-registros-browse">5.5. Acceder a registros: <code>browse()</code></h2>
+<p>El método <code>browse()</code> permite acceder a uno o varios registros a partir de sus identificadores.</p>
+<p>Por ejemplo, si conocemos el identificador de un cliente:</p>
+<div class="highlight"><pre><span></span><code><span class="n">cliente</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">browse</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div>
+<p>Podemos acceder a sus campos:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">nombre</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">apellido</span><span class="p">)</span>
+</code></pre></div>
+<p>También podemos acceder a varios registros:</p>
+<div class="highlight"><pre><span></span><code><span class="n">clientes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">browse</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
+</code></pre></div>
+<p><strong>Diferencia entre <code>search()</code> y <code>browse()</code>:</strong></p>
+<ul>
+<li><code>search()</code> busca registros que cumplen determinadas condiciones.</li>
+<li><code>browse()</code> construye un recordset a partir de identificadores conocidos.</li>
+</ul>
+<p>Si queremos comprobar que el registro existe en la base de datos, podemos utilizar <code>exists()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">cliente</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">browse</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="n">cliente</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">nombre</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"El cliente no existe"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="56-modificar-registros-write">5.6. Modificar registros: <code>write()</code></h2>
+<p>El método <code>write()</code> permite modificar los valores de uno o varios registros.</p>
+<p>Recibe un diccionario con los campos que queremos actualizar.</p>
+<h3 id="modificar-un-cliente">Modificar un cliente</h3>
+<div class="highlight"><pre><span></span><code><span class="n">cliente</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">browse</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="n">cliente</span><span class="o">.</span><span class="n">write</span><span class="p">({</span>
+    <span class="s1">'nombre'</span><span class="p">:</span> <span class="s1">'Antonio'</span><span class="p">,</span>
+    <span class="s1">'apellido'</span><span class="p">:</span> <span class="s1">'López'</span>
+<span class="p">})</span>
+</code></pre></div>
+<p>En este ejemplo modificamos el nombre y el apellido del cliente cuyo identificador es 5.</p>
+<p>Como <code>nombre_completo</code> es un campo calculado, Odoo volverá a calcularlo automáticamente al cambiar sus dependencias.</p>
+<h3 id="marcar-una-entrada-como-pagada">Marcar una entrada como pagada</h3>
+<div class="highlight"><pre><span></span><code><span class="n">entrada</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">browse</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="n">entrada</span><span class="o">.</span><span class="n">write</span><span class="p">({</span>
+    <span class="s1">'pagada'</span><span class="p">:</span> <span class="kc">True</span>
+<span class="p">})</span>
+</code></pre></div>
+<h3 id="modificar-varios-registros">Modificar varios registros</h3>
+<p>También podemos utilizar <code>write()</code> sobre un recordset que contenga varios registros.</p>
+<p>Por ejemplo, marcar como pagadas todas las entradas de la sección VIP:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">'seccion'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="s1">'VIP'</span><span class="p">)</span>
+<span class="p">])</span>
+
+<span class="n">entradas</span><span class="o">.</span><span class="n">write</span><span class="p">({</span>
+    <span class="s1">'pagada'</span><span class="p">:</span> <span class="kc">True</span>
+<span class="p">})</span>
+</code></pre></div>
+<p><strong>Importante:</strong> cuando ejecutamos <code>write()</code> sobre varios registros, los mismos valores se aplican a todos ellos.</p>
+<h2 id="57-eliminar-registros-unlink">5.7. Eliminar registros: <code>unlink()</code></h2>
+<p>El método <code>unlink()</code> permite eliminar registros de la base de datos.</p>
+<p>Por ejemplo, eliminar un cliente a partir de su identificador:</p>
+<div class="highlight"><pre><span></span><code><span class="n">cliente</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">browse</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="n">cliente</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+</code></pre></div>
+<p>También podemos eliminar varios registros:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">'pagada'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="p">])</span>
+
+<span class="n">entradas</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+</code></pre></div>
+<p>Este último ejemplo elimina todas las entradas que no estén pagadas.</p>
+<p><strong>Precaución:</strong> <code>unlink()</code> es una operación destructiva. Antes de eliminar registros debemos comprobar que realmente cumplen las condiciones necesarias.</p>
+<p>Además, las relaciones entre modelos y las reglas de integridad pueden impedir determinadas eliminaciones.</p>
+<h2 id="58-trabajar-con-conjuntos-de-registros-recordsets">5.8. Trabajar con conjuntos de registros: Recordsets</h2>
+<p>En Odoo, los registros se agrupan en estructuras denominadas <em>recordsets</em>.</p>
+<p>Un recordset puede contener:</p>
+<ul>
+<li>Ningún registro.</li>
+<li>Un único registro.</li>
+<li>Varios registros.</li>
+</ul>
+<p>Por ejemplo:</p>
+<div class="highlight"><pre><span></span><code><span class="n">clientes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([])</span>
+</code></pre></div>
+<p>La variable <code>clientes</code> contiene un recordset con todos los clientes encontrados.</p>
+<p>Podemos recorrerlo:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">cliente</span> <span class="ow">in</span> <span class="n">clientes</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">nombre</span><span class="p">)</span>
+</code></pre></div>
+<p>O acceder directamente a sus campos cuando contiene un único registro:</p>
+<div class="highlight"><pre><span></span><code><span class="n">cliente</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">browse</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">cliente</span><span class="o">.</span><span class="n">nombre</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="el-metodo-filtered">El método <code>filtered()</code></h3>
+<p>Permite filtrar un recordset utilizando una condición expresada mediante una función lambda.</p>
+<p>Por ejemplo, obtener las entradas que estén pagadas:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([])</span>
+
+<span class="n">entradas_pagadas</span> <span class="o">=</span> <span class="n">entradas</span><span class="o">.</span><span class="n">filtered</span><span class="p">(</span>
+    <span class="k">lambda</span> <span class="n">entrada</span><span class="p">:</span> <span class="n">entrada</span><span class="o">.</span><span class="n">pagada</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>También podemos filtrar entradas cuyo precio sea superior a 30 euros:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entradas_caras</span> <span class="o">=</span> <span class="n">entradas</span><span class="o">.</span><span class="n">filtered</span><span class="p">(</span>
+    <span class="k">lambda</span> <span class="n">entrada</span><span class="p">:</span> <span class="n">entrada</span><span class="o">.</span><span class="n">precio</span> <span class="o">&gt;</span> <span class="mi">30</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><code>filtered()</code> devuelve un nuevo recordset con los registros que cumplen la condición.</p>
+<h3 id="el-metodo-mapped">El método <code>mapped()</code></h3>
+<p>Permite obtener los valores de un campo de todos los registros de un recordset.</p>
+<p>Por ejemplo, obtener las descripciones de todas las entradas:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([])</span>
+
+<span class="n">descripciones</span> <span class="o">=</span> <span class="n">entradas</span><span class="o">.</span><span class="n">mapped</span><span class="p">(</span><span class="s1">'descripcion'</span><span class="p">)</span>
+</code></pre></div>
+<p>El resultado será una lista con las descripciones de las entradas.</p>
+<p>También podemos obtener los nombres de todos los clientes:</p>
+<div class="highlight"><pre><span></span><code><span class="n">clientes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.cliente'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([])</span>
+
+<span class="n">nombres</span> <span class="o">=</span> <span class="n">clientes</span><span class="o">.</span><span class="n">mapped</span><span class="p">(</span><span class="s1">'nombre'</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="trabajar-con-relaciones-mediante-mapped">Trabajar con relaciones mediante <code>mapped()</code></h3>
+<p>También podemos acceder a los campos de los modelos relacionados.</p>
+<p>Por ejemplo, obtener los nombres de los clientes que tienen entradas:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([])</span>
+
+<span class="n">nombres_clientes</span> <span class="o">=</span> <span class="n">entradas</span><span class="o">.</span><span class="n">mapped</span><span class="p">(</span><span class="s1">'id_cliente.nombre'</span><span class="p">)</span>
+</code></pre></div>
+<p>Esto es especialmente útil cuando trabajamos con relaciones entre modelos.</p>
+<h2 id="59-ejemplo-practico-metodos-dentro-de-los-modelos">5.9. Ejemplo práctico: métodos dentro de los modelos</h2>
+<p>Hasta ahora hemos ejecutado las operaciones del ORM utilizando directamente <code>self.env</code>.</p>
+<p>Sin embargo, también podemos incorporar estos métodos dentro de nuestras propias clases.</p>
+<p>Vamos a añadir algunos métodos al modelo <code>Entradas</code>.</p>
+<h3 id="obtener-las-entradas-pendientes-de-pago">Obtener las entradas pendientes de pago</h3>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">obtener_entradas_pendientes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+        <span class="p">(</span><span class="s1">'pagada'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">entradas</span>
+</code></pre></div>
+<h3 id="marcar-una-entrada-como-pagada_1">Marcar una entrada como pagada</h3>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">action_marcar_pagada</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">({</span>
+        <span class="s1">'pagada'</span><span class="p">:</span> <span class="kc">True</span>
+    <span class="p">})</span>
+</code></pre></div>
+<p>Observa que utilizamos <code>self</code> directamente. Esto permite que el método trabaje sobre los registros que lo invocan.</p>
+<h3 id="calcular-el-precio-total-de-una-entrada">Calcular el precio total de una entrada</h3>
+<p>Podemos utilizar los campos <code>precio</code> y <code>tasas</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calcular_precio_total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">entrada</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">entrada</span><span class="o">.</span><span class="n">precio</span> <span class="o">+</span> <span class="n">entrada</span><span class="o">.</span><span class="n">tasas</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="obtener-todas-las-entradas-de-un-cliente">Obtener todas las entradas de un cliente</h3>
+<p>Podemos incorporar este método al modelo <code>Cliente</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">obtener_entradas</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">entradas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'entradas.entradas'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">([</span>
+        <span class="p">(</span><span class="s1">'id_cliente'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+    <span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">entradas</span>
+</code></pre></div>
+<p>En este ejemplo utilizamos el identificador del cliente para localizar sus entradas.</p>
+<p><strong>Recuerda:</strong> los métodos de los modelos pueden trabajar con uno o varios registros. Por eso es importante comprender qué contiene <code>self</code>.</p>
+<h2 id="512-resumen">5.12. Resumen</h2>
+<p>El ORM de Odoo permite gestionar la información de nuestra aplicación mediante objetos y modelos Python, sin necesidad de escribir directamente consultas SQL.</p>
+<p>Los principales métodos que hemos estudiado son:</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Funcionalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create()</code></td>
+<td>Crear registros</td>
+</tr>
+<tr>
+<td><code>search()</code></td>
+<td>Buscar registros mediante dominios</td>
+</tr>
+<tr>
+<td><code>search_count()</code></td>
+<td>Contar registros que cumplen una condición</td>
+</tr>
+<tr>
+<td><code>browse()</code></td>
+<td>Acceder a registros mediante sus identificadores</td>
+</tr>
+<tr>
+<td><code>exists()</code></td>
+<td>Comprobar qué registros existen</td>
+</tr>
+<tr>
+<td><code>write()</code></td>
+<td>Modificar registros</td>
+</tr>
+<tr>
+<td><code>unlink()</code></td>
+<td>Eliminar registros</td>
+</tr>
+<tr>
+<td><code>filtered()</code></td>
+<td>Filtrar un recordset</td>
+</tr>
+<tr>
+<td><code>mapped()</code></td>
+<td>Obtener valores de los registros</td>
+</tr>
+</tbody>
+</table>
+<p>Estos métodos constituyen la base para desarrollar la lógica de negocio de nuestros módulos en Odoo.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
